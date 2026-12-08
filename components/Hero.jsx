@@ -26,10 +26,16 @@ export default function Hero() {
         />
       </motion.div>
 
-      {/* even black overlay, like the design */}
-     <div className="absolute inset-0 bg-black/55" />
-      {/* a little extra shade behind the text on the left */}
-<div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/25 to-black/10" />
+ {/* ഇടത് മുകൾ ഡാർക്ക് → താഴേക്ക് ഒരു പൊടി ലൈറ്റ് → വലത്തേക്ക് ലൈറ്റ് */}
+<div
+  className="absolute inset-0"
+  style={{
+    background:
+      "linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.8) 22%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.1) 58%, rgba(0,0,0,0) 72%)",
+    WebkitMaskImage: "linear-gradient(180deg, #000 0%, rgba(0,0,0,0.78) 100%)",
+    maskImage: "linear-gradient(180deg, #000 0%, rgba(0,0,0,0.78) 100%)",
+  }}
+/>
       <div className="relative mx-auto w-full max-w-[1312px] px-6 md:px-[10.5%]">
         <h1 className="max-w-[40rem] text-[2.5rem] font-bold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-[3.4rem]">
           {lines.map((line) => (

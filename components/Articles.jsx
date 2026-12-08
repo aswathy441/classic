@@ -7,7 +7,7 @@ import { articles } from "@/lib/data";
 
 export default function Articles() {
   return (
-    <section className="bg-sand py-16 md:py-24">
+    <section className="bg-cream py-16 md:py-24">
       <div className="container-x">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -35,9 +35,9 @@ export default function Articles() {
               <div className="p-5">
                 <h3 className="text-sm font-semibold leading-snug">{a.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-ink/60">{a.text}</p>
-                <a href="#" className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-sand px-4 py-2 text-xs font-medium transition hover:bg-brand hover:text-white">
-                  Read More <ArrowRight size={12} className="transition group-hover:translate-x-1" />
-                </a>
+               <a href="#" className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-cream px-4 py-2 text-xs font-medium transition hover:bg-[#E3222E] hover:text-white">
+  Read More <ArrowRight size={12} className="transition group-hover:translate-x-1" />
+</a>
               </div>
             </motion.article>
           ))}

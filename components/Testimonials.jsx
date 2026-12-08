@@ -9,7 +9,7 @@ import { testimonials } from "@/lib/data";
 export default function Testimonials() {
   return (
     <section className="relative overflow-hidden bg-charcoal py-16 text-white md:py-24">
-      <SafeImage src="/images/testimonial-bg.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full opacity-40" />
+      <SafeImage src="/images/why-choose-bg.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full opacity-40" />
       <div className="absolute inset-0 bg-black/60" />
       <div className="container-x relative text-center">
         <Reveal><SectionLabel light center>What Our Clients Say</SectionLabel></Reveal>

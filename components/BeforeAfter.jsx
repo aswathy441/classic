@@ -25,7 +25,7 @@ export default function BeforeAfter() {
   };
 
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <section className="bg-white py-16 md:py-24">
       <div className="container-x">
         <div className="text-center">
           <Reveal><SectionLabel center>Our Portfolio</SectionLabel></Reveal>

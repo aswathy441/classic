@@ -7,7 +7,7 @@ import { projects } from "@/lib/data";
 
 export default function Projects() {
   return (
-    <section id="projects" className="bg-cream py-16 md:py-24">
+    <section id="projects" className="bg-white py-16 md:py-24">
       <div className="container-x">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>

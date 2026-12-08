@@ -10,7 +10,7 @@ const icons = { ruler: Ruler, award: Award };
 
 export default function WhyChoose() {
   return (
-    <section className="bg-cream pb-16 md:pb-24">
+     <section id="services" className="bg-[#F5EDEA] py-16 md:py-24">
       <div className="container-x grid items-center gap-12 md:grid-cols-2">
         <div className="relative mx-auto h-[360px] w-full max-w-md sm:h-[420px]">
           <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="absolute left-0 top-0 h-[75%] w-[62%] overflow-hidden rounded-xl shadow-lg">

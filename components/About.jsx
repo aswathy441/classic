@@ -8,7 +8,8 @@ import { aboutText, stats } from "@/lib/data";
 
 export default function About() {
   return (
-    <section id="about" className="bg-cream py-16 md:py-24">
+      <section id="services" className="bg-[##F7F5F2] py-16 md:py-24">
+  
       <div className="container-x grid items-center gap-12 md:grid-cols-2 md:gap-16">
         <div>
           <Reveal><SectionLabel>About Us</SectionLabel></Reveal>
