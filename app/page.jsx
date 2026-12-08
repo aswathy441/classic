@@ -9,8 +9,11 @@ import Testimonials from "@/components/Testimonials";
 import BeforeAfter from "@/components/BeforeAfter";
 import Articles from "@/components/Articles";
 import Footer from "@/components/Footer";
+import { getGoogleReviews } from "@/lib/google-reviews";
 
-export default function Home() {
+export default async function Home() {
+  const googleReviews = await getGoogleReviews();
+
   return (
     <main>
       <Navbar />
@@ -20,7 +23,7 @@ export default function Home() {
       <CTA />
       <Projects />
       <WhyChoose />
-      <Testimonials />
+      <Testimonials reviews={googleReviews} />
       <BeforeAfter />
       <Articles />
       <Footer />
