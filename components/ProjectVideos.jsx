@@ -6,7 +6,6 @@ import styles from "../app/ProjectVideos.module.css";
 
 const REELS = [
   "https://www.instagram.com/reel/DfXDi0oPxyf/",
-  "https://www.instagram.com/reel/DbQK4jasZN9/",
   "https://www.instagram.com/reel/C8b94rOvgzw/",
   "https://www.instagram.com/reel/DcOUE-7zt6P/"
 ];
