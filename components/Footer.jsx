@@ -20,17 +20,26 @@ export default function Footer() {
           </p>
 
           <div className="mt-5 flex gap-3">
-            {[Facebook, Instagram].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                aria-label={i ? "Instagram" : "Facebook"}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition hover:-translate-y-1 hover:bg-brand"
-              >
-                <Icon size={14} />
-              </a>
-            ))}
-          </div>
+  {[
+    { Icon: Facebook, label: "Facebook", href: "#" },
+    {
+      Icon: Instagram,
+      label: "Instagram",
+      href: "https://www.instagram.com/classic.furnishings.kerala/",
+    },
+  ].map(({ Icon, label, href }) => (
+    <a
+      key={label}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition hover:-translate-y-1 hover:bg-brand"
+    >
+      <Icon size={14} />
+    </a>
+  ))}
+</div>
         </Reveal>
 
         {/* Quick Links */}
@@ -116,23 +125,36 @@ export default function Footer() {
       </div>
 
       {/* Copyright */}
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-5 text-[11px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+<div className="border-t border-white/10">
+  <div className="container-x flex flex-col gap-2 py-5 text-[11px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
 
-          <p>© Copyright Reserved by Classic Furnitures</p>
+    <p>
+      © {new Date().getFullYear()} Classic Furnitures. All rights reserved.
+    </p>
 
-          <div className="flex gap-5">
-            <a href="#" className="hover:text-white">
-              Terms &amp; Condition
-            </a>
+    <p>
+      Powered by{" "}
+      <a
+        href="https://webdesignthrissur.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-white/70 transition hover:text-white"
+      >
+        WebZign Solutions
+      </a>
+    </p>
 
-            <a href="#" className="hover:text-white">
-              Privacy Policy
-            </a>
-          </div>
+    <div className="flex gap-5">
+      <a href="#" className="hover:text-white">
+        Terms &amp; Condition
+      </a>
+      <a href="#" className="hover:text-white">
+        Privacy Policy
+      </a>
+    </div>
 
-        </div>
-      </div>
+  </div>
+</div>
     </footer>
   );
 }
