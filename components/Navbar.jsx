@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Logo from "./Logo";
@@ -8,6 +10,8 @@ import { navLinks, services } from "@/lib/data";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href) => href === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -29,28 +33,28 @@ export default function Navbar() {
       className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_rgba(0,0,0,0.08)]" : ""}`}
     >
       <div className="container-x flex h-16 items-center justify-between">
-        <a href="#home" aria-label="Classic Furnishing home"><Logo /></a>
+        <Link href="/" aria-label="Classic Furnishing home"><Logo /></Link>
 
         <nav className="hidden items-center gap-9 text-[13px] md:flex" aria-label="Main">
           {navLinks.map((l) =>
             l.dropdown ? (
               <div key={l.label} className="group relative">
-                <a href={l.href} className="flex items-center gap-1 py-5 transition hover:text-brand">
+                <Link href={l.href} className="flex items-center gap-1 py-5 transition hover:text-brand">
                   {l.label}
                   <ChevronDown size={14} className="transition group-hover:rotate-180" />
-                </a>
+                </Link>
                 <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 translate-y-2 rounded-xl bg-white p-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   {services.map((s) => (
-                    <a key={s.title} href="#services" className="block rounded-lg px-3 py-2 text-xs text-ink/80 transition hover:bg-peach hover:text-brand">
+                    <Link key={s.title} href="/#services" className="block rounded-lg px-3 py-2 text-xs text-ink/80 transition hover:bg-peach hover:text-brand">
                       {s.title}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </div>
             ) : (
-              <a key={l.label} href={l.href} className="relative py-5 transition hover:text-brand after:absolute after:bottom-3.5 after:left-0 after:h-px after:w-0 after:bg-brand after:transition-all hover:after:w-full">
+              <Link key={l.label} href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={`relative py-5 transition hover:text-brand after:absolute after:bottom-3.5 after:left-0 after:h-px after:bg-brand after:transition-all hover:after:w-full ${isActive(l.href) ? "text-brand after:w-full" : "after:w-0"}`}>
                 {l.label}
-              </a>
+              </Link>
             )
           )}
         </nav>
@@ -74,7 +78,7 @@ export default function Navbar() {
             <ul className="container-x flex flex-col gap-1 py-6">
               {navLinks.map((l, i) => (
                 <motion.li key={l.label} initial={{ x: -24, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.1 + i * 0.06 }}>
-                  <a href={l.href} onClick={() => setOpen(false)} className="block border-b border-black/5 py-4 text-lg">{l.label}</a>
+                  <Link href={l.href} onClick={() => setOpen(false)} className={`block border-b border-black/5 py-4 text-lg ${isActive(l.href) ? "text-brand" : ""}`}>{l.label}</Link>
                 </motion.li>
               ))}
               <motion.li initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="pt-6">

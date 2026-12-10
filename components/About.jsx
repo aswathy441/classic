@@ -35,7 +35,7 @@ export default function About() {
           className="floaty mx-auto w-full max-w-lg"
         >
           <div className="blob aspect-[4/3] overflow-hidden bg-sand shadow-xl">
-            <SafeImage src="/images/about.jpeg" alt="Elegant living room with a green plant" className="h-full w-full" />
+            <SafeImage src="/images/about-hero.png" alt="Elegant living room with a green plant" className="h-full w-full" />
           </div>
         </motion.div>
       </div>

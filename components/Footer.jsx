@@ -1,6 +1,6 @@
-
 "use client";
 
+import Link from "next/link";
 import { Facebook, Instagram, MapPin } from "lucide-react";
 import Reveal from "./Reveal";
 import Logo from "./Logo";
@@ -39,19 +39,13 @@ export default function Footer() {
 
           <ul className="space-y-2.5 text-xs text-white/60">
             {quickLinks.map((l) => (
-              <li key={l}>
-                <a
-                  href={{
-                    "Home": "#home",
-                    "About us": "#about",
-                    "Services": "#services",
-                    "Projects": "#projects",
-                    "Contact": "#contact",
-                  }[l]}
+              <li key={l.label}>
+                <Link
+                  href={l.href}
                   className="transition hover:pl-1 hover:text-white"
                 >
-                  {l}
-                </a>
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -64,12 +58,12 @@ export default function Footer() {
           <ul className="space-y-2.5 text-xs text-white/60">
             {footerServices.map((s) => (
               <li key={s}>
-                <a
-                  href="#services"
+                <Link
+                  href="/#services"
                   className="transition hover:pl-1 hover:text-white"
                 >
                   {s}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
