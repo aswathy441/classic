@@ -42,9 +42,9 @@ export default function BeforeAfter() {
             onPointerUp={() => (dragging.current = false)}
             onPointerCancel={() => (dragging.current = false)}
           >
-            <SafeImage src="/images/after.png" alt="After furnishing" className="absolute inset-0 h-full w-full" />
+            <SafeImage src="/images/after.webp" alt="After furnishing" className="absolute inset-0 h-full w-full" />
             <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-              <SafeImage src="/images/before.png" alt="Before furnishing" className="h-full w-full" />
+              <SafeImage src="/images/before.webp" alt="Before furnishing" className="h-full w-full" />
             </div>
             <span className="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1 text-xs text-white">Before</span>
             <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1 text-xs text-white">After</span>

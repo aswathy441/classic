@@ -9,13 +9,11 @@ import Testimonials from "@/components/Testimonials";
 import BeforeAfter from "@/components/BeforeAfter";
 import Articles from "@/components/Articles";
 import Footer from "@/components/Footer";
-import { getGoogleReviews } from "@/lib/google-reviews";
 import BrandsCarousel from "@/components/BrandsCarousel";
 import ProjectVideos from "@/components/ProjectVideos";
 import FloatingContact from "@/components/FloatingContact";
-export default async function Home() {
-  const googleReviews = await getGoogleReviews();
 
+export default function Home() {
   return (
     <main>
       <Navbar />
@@ -26,9 +24,9 @@ export default async function Home() {
       <CTA />
       <Projects />
       <WhyChoose />
-       <FloatingContact />
+      <FloatingContact />
       <ProjectVideos />
-      <Testimonials reviews={googleReviews} />
+      <Testimonials />
       <BeforeAfter />
       <Articles />
       <Footer />

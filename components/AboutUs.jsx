@@ -1,3 +1,4 @@
+
 "use client";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -19,15 +20,28 @@ const ease = [0.22, 1, 0.36, 1];
 
 export default function AboutUs() {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
   const mainY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   const smallY = useTransform(scrollYProgress, [0, 1], ["30px", "-30px"]);
 
   return (
-    <section ref={ref} id="about-us" className="relative overflow-hidden bg-white py-16 md:py-24">
+    <section
+      ref={ref}
+      id="about-us"
+      className="relative overflow-hidden bg-white py-16 md:py-24"
+    >
       {/* soft decorative shapes */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-peach/70 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-sand/80 blur-3xl" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-peach/70 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-sand/80 blur-3xl"
+      />
 
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
         {/* ---------- Image composition ---------- */}
@@ -42,7 +56,7 @@ export default function AboutUs() {
             className="absolute -left-3 top-5 h-[88%] w-[82%] rounded-[2rem] border-2 border-brand/40 sm:-left-5"
           />
 
-                    {/* main image – curtain wipe reveal + parallax */}
+          {/* main image – curtain wipe reveal + parallax */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -50,8 +64,15 @@ export default function AboutUs() {
             transition={{ duration: 0.8, ease }}
             className="relative aspect-[4/5] w-[82%] overflow-hidden rounded-[2rem] bg-sand shadow-xl"
           >
-            <motion.div style={{ y: mainY }} className="absolute inset-x-0 -inset-y-[10%]">
-              <SafeImage src="/images/about.jpeg" alt="Elegant living room with a green plant" className="h-full w-full" />
+            <motion.div
+              style={{ y: mainY }}
+              className="absolute inset-x-0 -inset-y-[10%]"
+            >
+              <SafeImage
+                src="/images/about.webp"
+                alt="Elegant living room with a green plant"
+                className="h-full w-full"
+              />
             </motion.div>
 
             {/* brand-coloured curtain that slides away */}
@@ -70,21 +91,32 @@ export default function AboutUs() {
             initial={{ opacity: 0, scale: 0, rotate: -90 }}
             whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
             viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 140, damping: 14, delay: 0.9 }}
+            transition={{
+              type: "spring",
+              stiffness: 140,
+              damping: 14,
+              delay: 0.9,
+            }}
             className="absolute -top-4 right-4 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-brand text-center text-white shadow-xl sm:right-10 sm:h-32 sm:w-32"
           >
             <span className="text-3xl font-semibold leading-none sm:text-4xl">
               <Counter to={15} suffix="+" />
             </span>
-            <span className="mt-1 text-[10px] uppercase tracking-wider text-white/85">Years of<br />Experience</span>
+            <span className="mt-1 text-[10px] uppercase tracking-wider text-white/85">
+              Years of
+              <br />
+              Experience
+            </span>
           </motion.div>
         </div>
 
         {/* ---------- Content ---------- */}
         <div>
-          <Reveal><SectionLabel>About Us</SectionLabel></Reveal>
+          <Reveal>
+            <SectionLabel>About Us</SectionLabel>
+          </Reveal>
 
-                  <Reveal delay={0.1}>
+          <Reveal delay={0.1}>
             <h2 className="max-w-xl text-3xl font-semibold leading-tight md:text-4xl lg:text-[2.6rem]">
               Creating{" "}
               <span className="text-brand">Beautiful Spaces</span>{" "}
@@ -93,7 +125,9 @@ export default function AboutUs() {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink/70 md:text-[15px]">{aboutText}</p>
+            <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink/70 md:text-[15px]">
+              {aboutText}
+            </p>
           </Reveal>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -112,7 +146,9 @@ export default function AboutUs() {
                 </span>
                 <div>
                   <h3 className="text-sm font-semibold">{f.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-ink/60">{f.text}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink/60">
+                    {f.text}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -128,8 +164,12 @@ export default function AboutUs() {
           >
             {stats.map((s) => (
               <div key={s.label} className="px-3 text-center sm:px-5">
-                <p className="text-2xl font-semibold sm:text-3xl"><Counter to={s.to} suffix={s.suffix} /></p>
-                <p className="mt-1 text-[10px] leading-snug text-white/60 sm:text-xs">{s.label}</p>
+                <p className="text-2xl font-semibold sm:text-3xl">
+                  <Counter to={s.to} suffix={s.suffix} />
+                </p>
+                <p className="mt-1 text-[10px] leading-snug text-white/60 sm:text-xs">
+                  {s.label}
+                </p>
               </div>
             ))}
           </motion.div>

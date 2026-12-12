@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "../app/ProjectVideos.module.css";
 
 const REELS = [
@@ -15,26 +15,49 @@ const INSTAGRAM_PROFILE =
 
 function ReelCard({ link }) {
   const embedUrl = `${link.replace(/\/$/, "")}/embed/`;
+  const boxRef = useRef(null);
+  const [show, setShow] = useState(false);
+
+  // The Instagram embed is heavy (scripts + video). Load it only when the
+  // card is about to be seen, instead of all three on page load.
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || show) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShow(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [show]);
 
   return (
     <li className={styles.card}>
-      <div className={styles.reelFrame}>
-        <iframe
-  src={embedUrl}
-  title="Instagram project Reel"
-  style={{
-    position: "absolute",
-    top: "-55px",
-    left: "-54px",
-    width: "360px",
-    maxWidth: "none",
-    height: "800px",
-    border: 0,
-  }}
-  scrolling="no"
-  allow="encrypted-media; picture-in-picture"
-  allowFullScreen
-/>
+      <div ref={boxRef} className={styles.reelFrame}>
+        {show && (
+          <iframe
+            src={embedUrl}
+            title="Instagram project Reel"
+            loading="lazy"
+            style={{
+              position: "absolute",
+              top: "-55px",
+              left: "-54px",
+              width: "360px",
+              maxWidth: "none",
+              height: "800px",
+              border: 0,
+            }}
+            scrolling="no"
+            allow="encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        )}
       </div>
     </li>
   );

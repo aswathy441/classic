@@ -76,7 +76,7 @@ export default function CTA() {
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-sand">
             <motion.div style={{ y: imgY }} className="absolute inset-x-0 -inset-y-[10%]">
-              <SafeImage src="/images/band.png" alt="Finished bedroom interior" className="h-full w-full" />
+              <SafeImage src="/images/band.webp" alt="Finished bedroom interior" className="h-full w-full" />
             </motion.div>
           </div>
 

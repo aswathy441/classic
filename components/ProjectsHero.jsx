@@ -16,7 +16,7 @@ export default function ProjectsHero() {
         animate={{ scale: 1 }}
         transition={{ duration: 3, ease: "easeOut" }}
       >
-        <SafeImage src="/images/hero.jpg" alt="Furnished living room" loading="eager" className="h-full w-full" />
+        <SafeImage src="/images/hero.webp" alt="Furnished living room" loading="eager" className="h-full w-full" />
       </motion.div>
       <div
         className="absolute inset-0"

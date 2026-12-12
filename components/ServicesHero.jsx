@@ -21,7 +21,7 @@ export default function ServicesHero() {
         transition={{ duration: 3, ease: "easeOut" }}
       >
         <SafeImage
-          src="/images/hero.jpg"
+          src="/images/hero.webp"
           alt="Living room with floor-to-ceiling sheer curtains"
           loading="eager"
           className="h-full w-full"

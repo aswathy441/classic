@@ -1,18 +1,19 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import styles from "../app/BrandsCarousel.module.css";
 
 const BRANDS = [
-  { name: "Sarom", logo: "/images/brands/SAROM.png" },
-  { name: "D'Decor", logo: "/images/brands/ddecor.png" },
-  { name: "KC Fabrics", logo: "/images/brands/kc_fabrics_transparent.png" },
-  { name: "GM Homes", logo: "/images/brands/gm_homes_transparent.png" },
-  { name: "Bellagio", logo: "/images/brands/bellagio_transparent.png" },
-  { name: "Excel Wallcoverings", logo: "/images/brands/excel.png" },
-  { name: "Adorn Blinds and Shades", logo: "/images/brands/adorn_transparent.png" },
-  { name: "Wonderfloor", logo: "/images/brands/wonderfloor_transparent.png" },
-  { name: "Welspun", logo: "/images/brands/WELSP.png" },
+  { name: "Sarom", logo: "/images/brands/SAROM.webp" },
+  { name: "D'Decor", logo: "/images/brands/ddecor.webp" },
+  { name: "KC Fabrics", logo: "/images/brands/kc_fabrics_transparent.webp" },
+  { name: "GM Homes", logo: "/images/brands/gm_homes_transparent.webp" },
+  { name: "Bellagio", logo: "/images/brands/bellagio_transparent.webp" },
+  { name: "Excel Wallcoverings", logo: "/images/brands/excel.webp" },
+  { name: "Adorn Blinds and Shades", logo: "/images/brands/adorn_transparent.webp" },
+  { name: "Wonderfloor", logo: "/images/brands/wonderfloor_transparent.webp" },
+  { name: "Welspun", logo: "/images/brands/WELSP.webp" },
 ];
 
 export default function BrandsCarousel({
@@ -20,7 +21,7 @@ export default function BrandsCarousel({
   title = "Brands We Deal With",
   subtitle = "Trusted names in fine furniture and furnishings, chosen for their craftsmanship and lasting quality.",
   brands = BRANDS,
-  interval = 2500, // auto-slide every 2.5 seconds
+  interval = 2500,
 }) {
   const trackRef = useRef(null);
   const [paused, setPaused] = useState(false);
@@ -29,6 +30,7 @@ export default function BrandsCarousel({
   const slide = (dir) => {
     const track = trackRef.current;
     if (!track) return;
+
     const item = track.querySelector("li");
     const step = item ? item.offsetWidth + 16 : 160;
     const maxScroll = track.scrollWidth - track.clientWidth;
@@ -44,9 +46,14 @@ export default function BrandsCarousel({
 
   // Auto-play (skipped if the visitor prefers reduced motion)
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     if (paused || reduce) return;
+
     const id = setInterval(() => slide(1), interval);
+
     return () => clearInterval(id);
   }, [paused, interval]);
 
@@ -58,12 +65,14 @@ export default function BrandsCarousel({
             <span className={styles.eyebrowLine} aria-hidden="true" />
             {eyebrow}
           </p>
+
           <h2
             id="brands-heading"
             className="max-w-sm text-3xl font-semibold leading-tight text-white md:text-4xl md:leading-tight"
           >
             {title}
           </h2>
+
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
             {subtitle}
           </p>
@@ -91,7 +100,12 @@ export default function BrandsCarousel({
             {brands.map((brand, i) => (
               <li className={styles.item} key={i}>
                 {brand.logo ? (
-                  <img src={brand.logo} alt={brand.name} className={styles.logo} loading="lazy" />
+                  <img
+                    src={brand.logo}
+                    alt={brand.name}
+                    className={styles.logo}
+                    loading="lazy"
+                  />
                 ) : (
                   <span className={styles.name}>{brand.name}</span>
                 )}
