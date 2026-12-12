@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { background: #F5F0EB; color: #1A1A1A; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+section[id] { scroll-margin-top: 72px; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 md:px-8; }
+  .btn-dark { @apply inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand; }
+}
+
+@keyframes blob {
+  0%, 100% { border-radius: 62% 38% 55% 45% / 48% 58% 42% 52%; }
+  50% { border-radius: 42% 58% 38% 62% / 58% 42% 58% 42%; }
+}
+.blob { animation: blob 12s ease-in-out infinite; }
+
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes shine { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(260%) skewX(-20deg); } }
+.shine::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-120%) skewX(-20deg); }
+.shine:hover::after { animation: shine .9s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .floaty { animation: none; }
+  html { scroll-behavior: auto; }
+}

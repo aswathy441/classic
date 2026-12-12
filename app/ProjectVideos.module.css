@@ -1,0 +1,235 @@
+
+.section {
+  --ink: #1c1c1c;
+  --muted: #555555;
+  --card-w: 220px;
+
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  background: #ffffff;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+/* Two columns */
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.content {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.eyebrowLine {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.7rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #8b1a1a;
+}
+
+/* Navigation arrows */
+.arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(28, 28, 28, 0.25);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow:hover,
+.arrow:focus-visible {
+  background: #8b1a1a;
+  border-color: #8b1a1a;
+  color: #fff;
+}
+
+/* Reel carousel */
+.track {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 2px 12px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Instagram video card */
+.card {
+  position: relative;
+  flex: 0 0 var(--card-w);
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #111;
+  scroll-snap-align: start;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Instagram embed */
+.embedWrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #111;
+}
+
+.embedWrapper blockquote {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: #fff;
+}
+
+.embedWrapper iframe {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  border: 0 !important;
+}
+
+/* Mobile */
+@media (max-width: 820px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    --card-w: 62vw;
+  }
+
+  .card {
+    max-width: 240px;
+  }
+
+  .arrows {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+
+  .card {
+    transition: none;
+  }
+}
+
+/* Instagram embed responsive adjustment */
+.embedWrapper {
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.embedWrapper blockquote {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.embedWrapper iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Instagram Reel iframe crop */
+.reelFrame {
+  width: 252px;
+  height: 446px;
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto;
+  background: #000;
+  flex-shrink: 0;
+}
+
+/* Reel card width */
+.card {
+  flex: 0 0 252px;
+  width: 252px;
+}
+
+.reelFrame iframe {
+  display: block;
+}
