@@ -1,304 +1,261 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
-import Counter from "./Counter";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Building2, Check, Home, Instagram, Phone } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionLabel from "./SectionLabel";
 import SafeImage from "./SafeImage";
+import { allProjects, reelEmbedUrl, reelUrl } from "@/lib/projects-data";
+import { contact } from "@/lib/contact-data";
 
 const ease = [0.22, 1, 0.36, 1];
 
-/* ---------- hero with parallax image ---------- */
-function Hero({ p }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
-  const words = p.owner.split(" ");
+/*
+  Instagram reel without the Instagram header / caption bar.
+  The embed is drawn larger than its frame and shifted up-left, so the frame
+  crops those parts away (same trick as the home page reels).
+  --k scales the whole thing: 1 on phones, 1.3 on larger screens.
+*/
+function CleanReel({ p }) {
+  return (
+    <div className="[--k:1] md:[--k:1.3]">
+      <div
+        className="relative mx-auto overflow-hidden rounded-[1.75rem] bg-black shadow-2xl ring-8 ring-white"
+        style={{ width: "calc(252px * var(--k))", height: "calc(446px * var(--k))" }}
+      >
+        <iframe
+          src={reelEmbedUrl(p.reel)}
+          title={`${p.name} project reel`}
+          loading="lazy"
+          scrolling="no"
+          allow="encrypted-media; picture-in-picture; autoplay"
+          allowFullScreen
+          style={{
+            position: "absolute",
+            top: "calc(-55px * var(--k))",
+            left: "calc(-54px * var(--k))",
+            width: "calc(360px * var(--k))",
+            height: "calc(800px * var(--k))",
+            maxWidth: "none",
+            border: 0,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function ProjectDetails({ project: p }) {
+  const Icon = p.category === "Commercial" ? Building2 : Home;
+  const words = p.name.split(" ");
+  const more = allProjects.filter((o) => o.id !== p.id).slice(0, 3);
+  const phone = contact.phoneTel;
 
   return (
-    <section ref={ref} className="relative flex h-[70vh] min-h-[480px] items-end overflow-hidden bg-charcoal">
-      <motion.div style={{ y }} className="absolute inset-x-0 -top-[10%] h-[120%]">
+    <>
+      {/* ───── hero ───── */}
+      <section className="relative flex h-[55vh] min-h-[400px] items-center overflow-hidden bg-charcoal md:h-[460px]">
         <motion.div
-          className="h-full w-full"
+          className="absolute inset-0"
           initial={{ scale: 1.15 }}
           animate={{ scale: 1 }}
           transition={{ duration: 3, ease: "easeOut" }}
         >
-          <SafeImage src={p.cover} alt={p.label} loading="eager" className="h-full w-full" />
+          <SafeImage
+            src={p.cover || "/images/hero.webp"}
+            alt={`${p.name} – ${p.category.toLowerCase()} furnishing project by Classic Furnishing`}
+            loading="eager"
+            className="h-full w-full"
+          />
         </motion.div>
-      </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
-
-      <div className="container-x relative pb-12 md:pb-16">
-        <motion.nav
-          aria-label="Breadcrumb"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.6 }}
-          className="mb-5 flex flex-wrap items-center gap-2 text-xs text-white/75"
-        >
-          <Link href="/" className="transition hover:text-white">Home</Link>
-          <span className="h-px w-4 bg-white/60" />
-          <Link href="/projects" className="transition hover:text-white">Projects</Link>
-          <span className="h-px w-4 bg-white/60" />
-          <span className="text-white">{p.owner}</span>
-        </motion.nav>
-
-        <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl">
-          {words.map((w, i) => (
-            <span key={i} className="mr-[0.25em] inline-block overflow-hidden align-bottom">
-              <motion.span
-                className="inline-block"
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 + i * 0.12, ease }}
-              >
-                {w}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1, duration: 0.7 }}
-          className="mt-5 flex items-center gap-2 text-sm text-white/85 md:text-base"
-        >
-          <MapPin size={16} /> {p.house}, {p.address}
-        </motion.p>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- area stats ---------- */
-function Stats({ p }) {
-  const items = [
-    { label: "Ground Floor", value: p.ground },
-    p.first > 0 && { label: "First Floor", value: p.first },
-    p.porch > 0 && { label: "Porch", value: p.porch },
-    { label: "Total Area", value: p.total, highlight: true },
-  ].filter(Boolean);
-
-  return (
-    <section className="relative z-10 -mt-10 md:-mt-14">
-      <div className="container-x">
-        <div className={`grid gap-4 ${items.length === 4 ? "grid-cols-2 lg:grid-cols-4" : items.length === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"}`}>
-          {items.map((it, i) => (
-            <motion.div
-              key={it.label}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: i * 0.12, ease }}
-              whileHover={{ y: -6 }}
-              className={`rounded-2xl p-6 text-center shadow-lg ${it.highlight ? "bg-brand text-white" : "bg-white text-ink"}`}
-            >
-              <p className={`text-xs ${it.highlight ? "text-white/80" : "text-ink/60"}`}>{it.label}</p>
-              <p className="mt-2 text-2xl font-semibold md:text-3xl">
-                <Counter to={it.value} />
-                <span className="ml-1 text-sm font-medium opacity-70">Sft</span>
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- about the project ---------- */
-function About({ p }) {
-  return (
-    <section className="bg-white py-16 md:py-24">
-      <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-        <div>
-          <Reveal><SectionLabel>About This Project</SectionLabel></Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="max-w-xl text-3xl font-semibold leading-tight md:text-4xl">
-              A {p.type.toLowerCase()} furnished to feel complete
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-ink/70 md:text-[15px]">{p.description}</p>
-          </Reveal>
-        </div>
-
-        <div className="rounded-2xl bg-[#F5EDEA] p-7">
-          <Reveal><h3 className="text-sm font-semibold">Project Details</h3></Reveal>
-          <dl className="mt-4 divide-y divide-black/10 text-sm">
-            {[
-              ["Owner", p.owner],
-              ["House", p.house],
-              ["Location", p.address],
-              ["Type", p.type],
-              ["Completed", p.year],
-              ["Total Area", `${p.total.toLocaleString("en-IN")} Sft`],
-            ].map(([k, v], i) => (
-              <motion.div
-                key={k}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.6, delay: 0.1 + i * 0.1, ease }}
-                className="flex justify-between gap-4 py-3"
-              >
-                <dt className="text-ink/60">{k}</dt>
-                <dd className="text-right font-medium">{v}</dd>
-              </motion.div>
-            ))}
-          </dl>
-          <p className="mb-3 mt-5 text-sm font-semibold">Work Done</p>
-          <ul className="space-y-2.5">
-            {p.work.map((w, k) => (
-              <motion.li
-                key={w}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.6, delay: 0.1 + k * 0.1, ease }}
-                className="flex items-center gap-3 text-sm text-ink/80"
-              >
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-                  <Check size={12} />
-                </span>
-                {w}
-              </motion.li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- gallery + lightbox ---------- */
-function Gallery({ p }) {
-  const [active, setActive] = useState(null);
-  const count = p.gallery.length;
-  const close = useCallback(() => setActive(null), []);
-  const step = useCallback((d) => setActive((a) => (a === null ? a : (a + d + count) % count)), [count]);
-
-  useEffect(() => {
-    if (active === null) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [active, close, step]);
-
-  return (
-    <section className="bg-[#F5EDEA] py-16 md:py-24">
-      <div className="container-x">
-        <div className="text-center">
-          <Reveal><SectionLabel center>Project Gallery</SectionLabel></Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="text-3xl font-semibold md:text-4xl">Photos From The Site</h2>
-          </Reveal>
-        </div>
-
-        <div className="mt-12 columns-1 gap-4 sm:columns-2 lg:columns-3">
-          {p.gallery.map((src, i) => (
-            <motion.button
-              key={src + i}
-              type="button"
-              onClick={() => setActive(i)}
-              initial={{ opacity: 0, y: 50, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.8, delay: (i % 3) * 0.12, ease }}
-              className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-sand"
-              aria-label={`Open photo ${i + 1}`}
-            >
-              <SafeImage
-                src={src}
-                alt={`${p.label} photo ${i + 1}`}
-                className="h-auto w-full transition duration-700 group-hover:scale-105"
-              />
-              <span className="absolute inset-0 bg-brand/0 transition duration-500 group-hover:bg-brand/35" />
-              <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 scale-50 items-center justify-center rounded-full bg-white text-ink opacity-0 transition duration-500 group-hover:scale-100 group-hover:opacity-100">
-                <ArrowUpRight size={20} />
-              </span>
-            </motion.button>
-          ))}
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {active !== null && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Project photo viewer"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
-            onClick={close}
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.8) 30%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0.2) 80%)" }}
+        />
+        <div className="relative mx-auto w-full max-w-[1312px] px-6 md:px-[10.5%]">
+          <motion.nav
+            aria-label="Breadcrumb"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, duration: 0.6 }}
+            className="mb-4 flex flex-wrap items-center gap-2 text-xs text-white/75"
           >
-            <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/25">
-              <X size={22} />
-            </button>
-            <button type="button" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label="Previous photo" className="absolute left-3 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/25 md:left-6">
-              <ChevronLeft size={24} />
-            </button>
-            <button type="button" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label="Next photo" className="absolute right-3 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/25 md:right-6">
-              <ChevronRight size={24} />
-            </button>
+            <Link href="/" className="transition hover:text-white">Home</Link>
+            <span className="h-px w-4 bg-white/60" />
+            <Link href="/projects" className="transition hover:text-white">Projects</Link>
+            <span className="h-px w-4 bg-white/60" />
+            <span className="text-white">{p.name}</span>
+          </motion.nav>
 
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={active}
-                src={p.gallery[active]}
-                alt={`${p.label} photo ${active + 1}`}
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, ease }}
-                onClick={(e) => e.stopPropagation()}
-                className="max-h-[85vh] max-w-full rounded-xl object-contain"
-              />
-            </AnimatePresence>
-            <p className="absolute bottom-5 text-xs text-white/70">{active + 1} / {count}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
-  );
-}
+          <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl">
+            {words.map((w, i) => (
+              <span key={i} className="mr-[0.25em] inline-block overflow-hidden align-bottom">
+                <motion.span
+                  className="inline-block"
+                  initial={{ y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.3 + i * 0.12, ease }}
+                >
+                  {w}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.1, duration: 0.7 }}
+            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-xs font-medium text-white backdrop-blur-md"
+          >
+            <Icon size={13} /> {p.category} Project
+          </motion.span>
+        </div>
+      </section>
 
-/* ---------- back link ---------- */
-function Back() {
-  return (
-    <section className="bg-white py-12">
-      <Reveal className="text-center">
-        <Link href="/projects" className="btn-dark">
-          <ArrowLeft size={14} /> Back to All Projects
-        </Link>
-      </Reveal>
-    </section>
-  );
-}
+      {/* ───── reel + details ───── */}
+      <section className="bg-white py-16 md:py-24">
+        <div className="container-x grid items-center gap-12 md:grid-cols-[auto_1fr] md:gap-20">
+          <Reveal className="relative mx-auto">
+            <div aria-hidden="true" className="absolute -inset-10 -z-0 rounded-full bg-peach/70 blur-[70px]" />
+            <div className="relative">
+              <CleanReel p={p} />
+            </div>
+          </Reveal>
 
-export default function ProjectDetails({ project }) {
-  return (
-    <>
-      <Hero p={project} />
-      <Stats p={project} />
-      <About p={project} />
-      <Gallery p={project} />
-      <Back />
+          <div>
+            <Reveal><SectionLabel>Project Details</SectionLabel></Reveal>
+            <Reveal delay={0.1}>
+              <h2 className="max-w-xl text-3xl font-semibold leading-tight md:text-4xl">{p.name}</h2>
+            </Reveal>
+            <Reveal delay={0.2}>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink/70">
+                {p.description ||
+                  `A ${p.category.toLowerCase()} project furnished by Classic Furnishing, Thrissur. Watch the reel to see the finished space.`}
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.3}>
+              <dl className="mt-8 grid max-w-md grid-cols-2 gap-4">
+                <div className="rounded-2xl bg-cream p-4">
+                  <dt className="text-[11px] text-ink/50">Category</dt>
+                  <dd className="mt-1 flex items-center gap-2 text-sm font-semibold"><Icon size={15} className="text-brand" /> {p.category}</dd>
+                </div>
+                <div className="rounded-2xl bg-cream p-4">
+                  <dt className="text-[11px] text-ink/50">Furnished by</dt>
+                  <dd className="mt-1 text-sm font-semibold">Classic Furnishing</dd>
+                </div>
+              </dl>
+            </Reveal>
+
+            {p.work?.length > 0 && (
+              <Reveal delay={0.35}>
+                <h3 className="mt-8 text-sm font-semibold">Work we did</h3>
+                <ul className="mt-3 grid max-w-md gap-2 sm:grid-cols-2">
+                  {p.work.map((w) => (
+                    <li key={w} className="flex items-center gap-2 text-sm text-ink/80">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand"><Check size={12} /></span>
+                      {w}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+
+            <Reveal delay={0.4}>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <a href={reelUrl(p.reel)} target="_blank" rel="noopener noreferrer" className="btn-dark !rounded-full !px-6 !py-3">
+                  <Instagram size={15} /> Watch on Instagram
+                </a>
+                <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-black/15 px-6 py-3 text-sm font-medium transition hover:border-brand hover:text-brand">
+                  <Phone size={15} /> Enquire About a Similar Project
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ───── gallery (only when photos are added in projects-data.js) ───── */}
+      {p.gallery?.length > 0 && (
+        <section className="bg-cream py-16 md:py-24">
+          <div className="container-x">
+            <div className="text-center">
+              <Reveal><SectionLabel center>Gallery</SectionLabel></Reveal>
+              <Reveal delay={0.1}><h2 className="text-3xl font-semibold md:text-4xl">Project Gallery</h2></Reveal>
+            </div>
+            <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+              {p.gallery.map((src, i) => (
+                <motion.div
+                  key={src}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.7, delay: (i % 3) * 0.1, ease }}
+                  className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand"
+                >
+                  <SafeImage
+                    src={src}
+                    alt={`${p.name} photo ${i + 1}`}
+                    className="h-full w-full transition duration-700 group-hover:scale-110"
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ───── more projects ───── */}
+      {more.length > 0 && (
+        <section className="bg-white py-16 md:py-24">
+          <div className="container-x">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <Reveal><SectionLabel>More Projects</SectionLabel></Reveal>
+                <Reveal delay={0.1}><h2 className="text-3xl font-semibold md:text-4xl">Explore Other Spaces</h2></Reveal>
+              </div>
+              <Reveal delay={0.2}>
+                <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-medium transition hover:text-brand">
+                  <ArrowLeft size={15} /> All Projects
+                </Link>
+              </Reveal>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              {more.map((o, i) => (
+                <Reveal key={o.id} delay={i * 0.1}>
+                  <Link
+                    href={`/projects/${o.slug}`}
+                    className="group flex items-center justify-between gap-3 rounded-2xl bg-cream p-5 transition hover:-translate-y-1 hover:bg-peach hover:shadow-lg"
+                  >
+                    <span>
+                      <span className="block text-[11px] text-ink/50">{o.category}</span>
+                      <span className="mt-1 block text-sm font-semibold leading-snug">{o.name}</span>
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white transition group-hover:bg-brand group-hover:text-white">
+                      <ArrowRight size={15} />
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ───── closing call ───── */}
+      <section className="relative overflow-hidden bg-charcoal py-14 text-white md:py-16">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-brand/30 blur-[120px]" />
+        <div className="container-x relative flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+          <Reveal x={-30} y={0}>
+            <h2 className="max-w-lg text-2xl font-semibold leading-tight md:text-3xl">Planning a similar space? Let us furnish it for you.</h2>
+          </Reveal>
+          <Reveal x={30} y={0}>
+            <a href={`tel:${phone}`} className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-medium text-ink transition hover:bg-peach">
+              <Phone size={15} /> {contact.phoneDisplay}
+            </a>
+          </Reveal>
+        </div>
+      </section>
     </>
   );
 }
