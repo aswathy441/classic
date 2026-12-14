@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Building2, Home } from "lucide-react";
+import { ArrowUpRight, Building2, Home, Play } from "lucide-react";
 import SafeImage from "./SafeImage";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -56,13 +56,16 @@ export default function ProjectReelCard({ p, i = 0 }) {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-md">
             <Icon size={12} /> {p.category}
           </span>
+          <span className="flex h-9 w-9 -translate-y-2 items-center justify-center rounded-full bg-white text-ink opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:rotate-45 group-hover:opacity-100">
+            <ArrowUpRight size={16} />
+          </span>
         </div>
 
-        {/* open-details button (arrow = goes to the project page) */}
+        {/* play button */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           <span aria-hidden="true" className="absolute inset-0 rounded-full bg-white/40 motion-safe:animate-ping" />
-          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-brand shadow-xl transition duration-500 group-hover:scale-110 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
-            <ArrowUpRight size={28} />
+          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-brand shadow-xl transition duration-500 group-hover:scale-110 group-hover:bg-brand group-hover:text-white">
+            <Play size={24} className="ml-0.5 fill-current" />
           </span>
         </div>
 
