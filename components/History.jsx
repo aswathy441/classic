@@ -28,7 +28,7 @@ export default function History() {
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-4 text-sm leading-relaxed text-white/65">
-              From a small showroom to a complete furnishing studio, every year has been about better craft and happier homes.
+              From two staff in 2001 to a team of more than a hundred, every year has been about better craft and happier homes.
             </p>
           </Reveal>
         </div>
