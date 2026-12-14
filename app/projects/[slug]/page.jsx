@@ -2,18 +2,25 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import ProjectDetails from "@/components/ProjectDetails";
 import Footer from "@/components/Footer";
-import { projects, getProject } from "@/lib/projects-data";
+import { allProjects, getProject } from "@/lib/projects-data";
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return allProjects.map((p) => ({ slug: p.slug }));
 }
 
 export function generateMetadata({ params }) {
   const p = getProject(params.slug);
   if (!p) return {};
+  const title = `${p.name} – ${p.category} Furnishing Project`;
+  const description =
+    p.description ||
+    `${p.name}: a ${p.category.toLowerCase()} furnishing project by Classic Furnishing, Thrissur. See the project and watch the reel.`;
+  const url = `/projects/${p.slug}`;
   return {
-    title: `${p.label} | Projects | Classic Furnishing`,
-    description: `${p.label}, ${p.address}. ${p.total} Sft ${p.type.toLowerCase()} furnished by Classic Furnishing.`,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, ...(p.cover ? { images: [{ url: p.cover }] } : {}) },
   };
 }
 
