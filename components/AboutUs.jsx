@@ -7,7 +7,8 @@ import Reveal from "./Reveal";
 import SectionLabel from "./SectionLabel";
 import SafeImage from "./SafeImage";
 import Counter from "./Counter";
-import { aboutText, stats } from "@/lib/data";
+import { stats } from "@/lib/data";
+import { aboutStory, foundedYear } from "@/lib/about-data";
 
 const features = [
   { icon: Ruler, title: "Made to Measure", text: "Every curtain and blind fitted to your exact space." },
@@ -19,6 +20,7 @@ const features = [
 const ease = [0.22, 1, 0.36, 1];
 
 export default function AboutUs() {
+  const years = new Date().getFullYear() - foundedYear;
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -100,7 +102,7 @@ export default function AboutUs() {
             className="absolute -top-4 right-4 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-brand text-center text-white shadow-xl sm:right-10 sm:h-32 sm:w-32"
           >
             <span className="text-3xl font-semibold leading-none sm:text-4xl">
-              <Counter to={15} suffix="+" />
+              <Counter to={years} suffix="+" />
             </span>
             <span className="mt-1 text-[10px] uppercase tracking-wider text-white/85">
               Years of
@@ -124,11 +126,13 @@ export default function AboutUs() {
             </h2>
           </Reveal>
 
-          <Reveal delay={0.2}>
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink/70 md:text-[15px]">
-              {aboutText}
-            </p>
-          </Reveal>
+          <div className="mt-6 max-w-xl space-y-4">
+            {aboutStory.map((para, i) => (
+              <Reveal key={i} delay={0.15 + i * 0.1}>
+                <p className="text-sm leading-relaxed text-ink/70 md:text-[15px]">{para}</p>
+              </Reveal>
+            ))}
+          </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {features.map((f, i) => (
