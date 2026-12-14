@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import AboutHero from "@/components/AboutHero";
 import AboutUs from "@/components/AboutUs";
+import VisionMission from "@/components/VisionMission";
 import History from "@/components/History";
 import Team from "@/components/Team";
 import Footer from "@/components/Footer";
@@ -17,6 +18,7 @@ export default function AboutPage() {
       <Navbar />
       <AboutHero />
       <AboutUs />
+      <VisionMission />
       <History />
       <Team />
       <Footer />
