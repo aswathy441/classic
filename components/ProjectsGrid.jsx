@@ -19,7 +19,7 @@ export default function ProjectsGrid() {
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mx-auto mt-4 max-w-lg text-xs leading-relaxed text-ink/70 md:text-sm">
-              Residential and commercial projects furnished by our team. Tap any project to watch its reel.
+              Residential and commercial projects furnished by our team. Tap any project to see its details and watch the reel.
             </p>
           </Reveal>
         </div>

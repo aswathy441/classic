@@ -1,13 +1,14 @@
 "use client";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Building2, Home, Instagram, Play } from "lucide-react";
+import { ArrowUpRight, Building2, Home } from "lucide-react";
 import SafeImage from "./SafeImage";
 
 const ease = [0.22, 1, 0.36, 1];
 
-// Card for one project: name + category + a play button that opens the Instagram reel.
+// Card for one project. Clicking it opens that project's details page.
 // Every class is written out in full so Tailwind can generate it.
-export default function ProjectReelCard({ p, i = 0, onOpen }) {
+export default function ProjectReelCard({ p, i = 0 }) {
   const Icon = p.category === "Commercial" ? Building2 : Home;
 
   return (
@@ -20,10 +21,9 @@ export default function ProjectReelCard({ p, i = 0, onOpen }) {
       transition={{ duration: 0.7, delay: (i % 3) * 0.1, ease }}
       className="list-none"
     >
-      <button
-        type="button"
-        onClick={() => onOpen(p)}
-        aria-label={`Watch the ${p.name} project reel`}
+      <Link
+        href={`/projects/${p.slug}`}
+        aria-label={`View ${p.name} project details`}
         className="group relative block aspect-[4/5] w-full overflow-hidden rounded-3xl bg-charcoal text-left shadow-md transition duration-500 hover:-translate-y-2 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
       >
         {/* background: your photo if given, otherwise a curtain-stripe pattern */}
@@ -56,28 +56,28 @@ export default function ProjectReelCard({ p, i = 0, onOpen }) {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-md">
             <Icon size={12} /> {p.category}
           </span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md">
-            <Instagram size={14} />
-          </span>
         </div>
 
-        {/* play button */}
+        {/* open-details button (arrow = goes to the project page) */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           <span aria-hidden="true" className="absolute inset-0 rounded-full bg-white/40 motion-safe:animate-ping" />
-          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-brand shadow-xl transition duration-500 group-hover:scale-110 group-hover:bg-brand group-hover:text-white">
-            <Play size={24} className="ml-0.5 fill-current" />
+          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-brand shadow-xl transition duration-500 group-hover:scale-110 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
+            <ArrowUpRight size={28} />
           </span>
         </div>
 
         {/* name */}
         <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
           <h3 className="text-xl font-semibold leading-snug md:text-2xl">{p.name}</h3>
+          {p.description && (
+            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/75">{p.description}</p>
+          )}
           <div className="mt-3 flex items-center gap-3 text-xs font-medium text-white/80">
             <span className="h-px w-8 bg-white/60 transition-all duration-500 group-hover:w-14 group-hover:bg-white" />
-            Watch the reel
+            View project
           </div>
         </div>
-      </button>
+      </Link>
     </motion.li>
   );
 }
