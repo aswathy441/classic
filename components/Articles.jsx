@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
@@ -7,7 +8,7 @@ import { articles } from "@/lib/data";
 
 export default function Articles() {
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <section id="articles" className="bg-cream py-16 md:py-24">
       <div className="container-x">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -22,7 +23,7 @@ export default function Articles() {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((a, i) => (
             <motion.article
-              key={a.title}
+              key={a.slug}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
@@ -35,9 +36,9 @@ export default function Articles() {
               <div className="p-5">
                 <h3 className="text-sm font-semibold leading-snug">{a.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-ink/60">{a.text}</p>
-               <a href="#" className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-cream px-4 py-2 text-xs font-medium transition hover:bg-[#E3222E] hover:text-white">
-  Read More <ArrowRight size={12} className="transition group-hover:translate-x-1" />
-</a>
+               <Link href={`/articles/${a.slug}`} className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-cream px-4 py-2 text-xs font-medium transition hover:bg-[#E3222E] hover:text-white">
+                  Read More <ArrowRight size={12} className="transition group-hover:translate-x-1" />
+                </Link>
               </div>
             </motion.article>
           ))}
