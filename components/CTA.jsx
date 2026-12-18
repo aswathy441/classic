@@ -58,7 +58,7 @@ export default function CTA() {
           </ol>
 
           <Reveal delay={0.2}>
-            <a href="#services" className="shine group relative mt-10 inline-flex items-center gap-3 overflow-hidden rounded-full bg-white py-2 pl-6 pr-2 text-sm font-medium text-ink transition hover:bg-peach">
+            <a href="/services" className="shine group relative mt-10 inline-flex items-center gap-3 overflow-hidden rounded-full bg-white py-2 pl-6 pr-2 text-sm font-medium text-ink transition hover:bg-peach">
               Explore Our Services
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white transition group-hover:rotate-45">
                 <ArrowUpRight size={16} />
