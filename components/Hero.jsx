@@ -69,7 +69,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.a
-          href="#services"
+          href="/services"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.45, duration: 0.7 }}
