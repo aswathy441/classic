@@ -123,38 +123,37 @@ export default function Footer() {
           </ul>
         </Reveal>
       </div>
+             {/* Copyright */}
+      <div className="border-t border-white/10">
+        <div className="container-x flex flex-col gap-2 py-5 text-[11px] text-white/50 sm:flex-row sm:items-center sm:gap-6">
 
-      {/* Copyright */}
-<div className="border-t border-white/10">
-  <div className="container-x flex flex-col gap-2 py-5 text-[11px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} Classic Furnishing. All rights reserved.
+          </p>
 
-    <p>
-      © {new Date().getFullYear()} Classic Furnitures. All rights reserved.
-    </p>
+          <div className="flex gap-5">
+            <Link href="/terms" className="transition hover:text-white">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/privacy" className="transition hover:text-white">
+              Privacy Policy
+            </Link>
+          </div>
 
-    <p>
-      Powered by{" "}
-      <a
-        href="https://webdesignthrissur.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-medium text-white/70 transition hover:text-white"
-      >
-        WebZign Solutions
-      </a>
-    </p>
+          <p>
+            Powered by{" "}
+            <a
+              href="https://webdesignthrissur.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white/70 transition hover:text-white"
+            >
+              WebZign Solutions
+            </a>
+          </p>
 
-    <div className="flex gap-5">
-      <a href="#" className="hover:text-white">
-        Terms &amp; Condition
-      </a>
-      <a href="#" className="hover:text-white">
-        Privacy Policy
-      </a>
-    </div>
-
-  </div>
-</div>
+        </div>
+      </div>
     </footer>
   );
 }
